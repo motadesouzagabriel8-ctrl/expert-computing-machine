@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fc">
+<meta name="description" content="ATLAS — Entenda o passado. Compreenda o presente. Questione o mundo.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
+<title>ATLAS — Conhecimento em movimento</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ATLAS início"><span class="brand-mark">A</span><span>ATLAS</span></a>
+    <div class="top-actions"><span class="streak" title="Sequência de estudos">🔥 <b id="streak">0</b></span><button class="icon-btn" id="backupBtn" aria-label="Backup" title="Backup">↗</button></div>
+  </header>
+  <main id="app" tabindex="-1">
+    <section class="view active" id="homeView">
+      <div class="greeting"><p class="eyebrow" id="todayLabel">SUA DESCOBERTA DE HOJE</p><h1>O conhecimento<br><em>move o mundo.</em></h1><p class="muted">Uma boa pergunta pode mudar a forma como você enxerga tudo.</p></div>
+      <div class="daily-card" id="thoughtCard"></div>
+      <div class="section-head"><div><p class="eyebrow">RETOME SUA JORNADA</p><h2>Continue aprendendo</h2></div><button class="text-btn" data-go="explore">Ver tudo →</button></div>
+      <div id="continueList" class="horizontal-list"></div>
+      <div class="section-head"><div><p class="eyebrow">ESCOLHIDO PARA VOCÊ</p><h2>Uma nova descoberta</h2></div></div>
+      <div id="featuredList" class="feature-grid"></div>
+      <div class="section-head"><div><p class="eyebrow">AMPLIE SEUS HORIZONTES</p><h2>Explore por assunto</h2></div><button class="text-btn" data-go="explore">Explorar →</button></div>
+      <div class="category-grid" id="homeCategories"></div>
+    </section>
+    <section class="view" id="exploreView">
+      <div class="page-intro"><p class="eyebrow">BIBLIOTECA ATLAS</p><h1>O que você quer<br><em>descobrir?</em></h1></div>
+      <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Pesquise história, Nietzsche, Guerra Fria..."></label>
+      <div class="chips" id="filterChips"></div>
+      <div class="section-head"><h2 id="exploreHeading">Todos os conteúdos</h2><span class="muted small" id="resultCount"></span></div>
+      <div class="content-grid" id="exploreList"></div>
+    </section>
+    <section class="view" id="newsView">
+      <div class="page-intro"><p class="eyebrow">ENTENDA O MUNDO</p><h1>O presente tem<br><em>uma história.</em></h1><p class="muted">Contexto para compreender os acontecimentos — sem confundir fatos, análises e previsões.</p></div>
+      <div class="notice">✦ <span>Esta versão funciona localmente. As atualizações de notícias não são automáticas nem consultam fontes externas.</span></div>
+      <div id="newsList" class="content-grid"></div>
+    </section>
+    <section class="view" id="challengesView">
+      <div class="page-intro"><p class="eyebrow">APRENDA ATIVAMENTE</p><h1>Conhecimento se<br><em>constrói praticando.</em></h1></div>
+      <div class="challenge-hero"><div class="challenge-icon">✳</div><div><p class="eyebrow">DESAFIO DO DIA</p><h2>Teste o que você sabe</h2><p class="muted">Perguntas de diferentes áreas do conhecimento.</p></div><button class="primary-btn" id="dailyQuizBtn">Começar desafio</button></div>
+      <div class="section-head"><h2>Seus resultados</h2></div><div class="stats-grid" id="challengeStats"></div>
+      <div class="section-head"><h2>Quizzes disponíveis</h2></div><div id="quizList" class="content-grid"></div>
+    </section>
+    <section class="view" id="profileView">
+      <div class="profile-head"><div class="avatar">A</div><p class="eyebrow">SEU ESPAÇO</p><h1>Minha jornada</h1><p class="muted">Seu conhecimento, no seu ritmo.</p></div>
+      <div class="stats-grid" id="profileStats"></div>
+      <div class="section-head"><h2>Conquistas</h2></div><div id="achievements" class="achievement-list"></div>
+      <div class="section-head"><h2>Seus favoritos</h2></div><div id="favoritesList" class="content-grid"></div>
+      <div class="section-head"><h2>Seus dados</h2></div>
+      <div class="settings-card"><p>Todo o seu progresso é salvo neste navegador.</p><div class="settings-actions"><button class="secondary-btn" id="exportBtn">Exportar backup</button><button class="secondary-btn" id="importBtn">Importar backup</button><button class="danger-btn" id="resetBtn">Apagar meus dados</button><input type="file" id="importFile" accept="application/json" hidden></div><p class="tiny muted">Dica: exporte um backup periodicamente. O GitHub guarda os arquivos do site, não os dados pessoais salvos no navegador.</p></div>
+    </section>
+    <section class="view reader-view" id="readerView">
+      <div class="reader-top"><button class="icon-btn" id="closeReader" aria-label="Fechar leitura">×</button><span class="reader-category" id="readerCategory"></span><button class="icon-btn" id="readerFavorite" aria-label="Favoritar">♡</button></div>
+      <div class="progress-track"><div id="readerProgress"></div></div>
+      <div class="reader-meta"><span id="stepCount">ETAPA 1 DE 6</span><button class="text-btn" id="textSettings">Aa</button></div>
+      <article class="lesson-page"><div class="lesson-art" id="readerArt"></div><p class="eyebrow" id="readerEyebrow"></p><h1 id="readerTitle"></h1><div class="lesson-body" id="readerBody"></div><div class="source-note" id="readerSources"></div></article>
+      <div class="reader-footer"><button class="secondary-btn" id="prevStep">← Anterior</button><button class="primary-btn" id="nextStep">Continuar →</button></div>
+    </section>
+    <section class="view quiz-view" id="quizView">
+      <div class="reader-top"><button class="icon-btn" id="closeQuiz">×</button><span class="reader-category">DESAFIO ATLAS</span><span id="quizStep" class="small muted"></span></div>
+      <div class="progress-track"><div id="quizProgress"></div></div>
+      <div class="quiz-content" id="quizContent"></div>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="Navegação principal">
+    <button class="tab active" data-tab="home"><span>⌂</span><small>Início</small></button>
+    <button class="tab" data-tab="explore"><span>⌕</span><small>Explorar</small></button>
+    <button class="tab" data-tab="news"><span>◉</span><small>Atualidades</small></button>
+    <button class="tab" data-tab="challenges"><span>✳</span><small>Desafios</small></button>
+    <button class="tab" data-tab="profile"><span>◎</span><small>Perfil</small></button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="./content.js"></script><script src="./app.js"></script>
+</body></html>
